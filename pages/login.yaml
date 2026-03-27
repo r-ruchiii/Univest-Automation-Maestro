@@ -1,0 +1,36 @@
+appId: com.univest.capp.uat
+tags:
+  - android
+---
+#Wait for app to load
+- waitForAnimationToEnd
+
+#Permission Pop-up
+- tapOn:
+    text: "Allow"
+    optional: true
+
+#Dismiss Google phone picker if it appears
+- tapOn:
+    text: "Cancel"
+    optional: true
+
+#Login Step
+- tapOn: "Enter mobile number"
+- eraseText: 20
+- inputText: ${PHONE_NUMBER}
+- tapOn: "Get OTP"
+
+#OTP Screen
+- waitForAnimationToEnd
+- inputText: ${OTP}
+- tapOn: "Verify OTP"
+
+#If user already logged in on another device
+- tapOn:
+    text: "Continue on New Device"
+    optional: true
+
+#MPIN Screen
+- waitForAnimationToEnd
+- inputText: ${MPIN}

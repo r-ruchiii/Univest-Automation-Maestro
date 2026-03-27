@@ -1,0 +1,8 @@
+appId: com.univest.capp.uat
+tags:
+  - android
+env:
+  PHONE_NUMBER: "8950326438"
+  OTP: "0000"
+  MPIN: "0000"
+

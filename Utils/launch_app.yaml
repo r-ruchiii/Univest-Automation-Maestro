@@ -1,0 +1,7 @@
+appId: com.univest.capp.uat
+tags:
+  - android
+---
+- launchApp:
+    clearState: true
+- startRecording: output/recordings/recording
