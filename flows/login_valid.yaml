@@ -4,15 +4,20 @@ tags:
   - login
   - smoke
 env:
-  PHONE_NUMBER: "8950326438"
+  PHONE_NUMBER: "8699111825"
   OTP: "0000"
   MPIN: "0000"
+  STOCK_NAME : "SBIN"
 ---
 # Step 1 — Launch App
 - runFlow: ../Utils/launch_app.yaml
 
 # Step 2 — Login using Page Object
 - runFlow: ../pages/login.yaml
+
+#Step 3 - Stock Buy
+
+#- runFlow: ../pages/stockBuyTest.yaml
 
 
 - takeScreenshot: output/screenshots/login_success

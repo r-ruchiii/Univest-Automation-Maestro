@@ -19,18 +19,28 @@ tags:
 - tapOn: "Enter mobile number"
 - eraseText: 20
 - inputText: ${PHONE_NUMBER}
-- tapOn: "Get OTP"
+- hideKeyboard
+- tapOn: "Continue"
 
-#OTP Screen
+#OTP Screen - auto-submits after 4 digits
 - waitForAnimationToEnd
 - inputText: ${OTP}
-- tapOn: "Verify OTP"
 
 #If user already logged in on another device
+- waitForAnimationToEnd
 - tapOn:
-    text: "Continue on New Device"
+    text: "Continue"
     optional: true
 
 #MPIN Screen
 - waitForAnimationToEnd
 - inputText: ${MPIN}
+
+#Sales AutoLoader - only appears before 9am and after 4pm
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      visible: "Click to WEBVIEW"
+    commands:
+      - pressKey: Back
+
