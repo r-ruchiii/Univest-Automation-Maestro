@@ -1,0 +1,21 @@
+appId: com.univest.capp.uat
+tags:
+  - android
+  - stock
+  - buy
+env:
+  PHONE_NUMBER: "8699111825"
+  OTP: "0000"
+  MPIN: "0000"
+  STOCK_SYMBOL: "SBIN"
+  BUY_QUANTITY: "1"
+  BUY_PRICE: "800"
+---
+# Step 1 — Launch & Login
+- runFlow: ../Utils/launch_app.yaml
+- runFlow: ../pages/login.yaml
+
+# Step 2 — Stock Buy
+- runFlow: ../pages/stockBuyTest.yaml
+
+- takeScreenshot: output/screenshots/stock_buy_success

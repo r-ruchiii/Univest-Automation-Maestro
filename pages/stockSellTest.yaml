@@ -1,0 +1,51 @@
+appId: com.univest.capp.uat
+
+env:
+  STOCK_SYMBOL: "HDFCBANK"
+  SELL_QUANTITY: "1"
+  SELL_PRICE: "1800"
+---
+
+# Tap search icon (top right)
+- tapOn:
+    point: "93%,6%"
+- waitForAnimationToEnd
+
+# Search for stock
+- inputText: ${STOCK_SYMBOL}
+- waitForAnimationToEnd
+
+# Select HDFCBANK NSE from results
+- tapOn: "${STOCK_SYMBOL}.*NSE.*"
+- waitForAnimationToEnd
+
+# Tap Sell
+- tapOn: "Sell"
+
+# Dismiss risk disclaimer if shown
+- waitForAnimationToEnd
+- tapOn:
+    text: "Alright!"
+    optional: true
+
+# Select Intraday tab
+- waitForAnimationToEnd
+- tapOn:
+    point: "74%,13%"
+
+# Select Limit order type
+- tapOn: "Limit"
+
+# Enter quantity
+- tapOn: "Quantity"
+- eraseText: 10
+- inputText: ${SELL_QUANTITY}
+
+# Enter limit price
+- tapOn: "Price"
+- eraseText: 10
+- inputText: ${SELL_PRICE}
+
+# Place order
+- hideKeyboard
+- tapOn: "Sell"

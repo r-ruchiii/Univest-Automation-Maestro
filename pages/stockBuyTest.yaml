@@ -1,34 +1,38 @@
 appId: com.univest.capp.uat
 ---
+# Dismiss Sales AutoLoader if it appears on home screen
+- runFlow:
+    when:
+      visible: "Click to WEBVIEW"
+    commands:
+      - pressKey: Back
+- waitForAnimationToEnd
 
+# Search for stock
+- tapOn: "Search.*"
+- inputText: ${STOCK_SYMBOL}
+- waitForAnimationToEnd
+
+# Select SBIN NSE from results
+- tapOn: "${STOCK_SYMBOL}.*NSE.*"
+
+# Place Buy order
+- waitForAnimationToEnd
+- tapOn: "Buy"
+
+# Dismiss risk disclaimer if shown
 - tapOn:
-    point: 15%,4%
+    text: "Alright!"
+    optional: true
 
-- tapOn: Search stock, futures, options
+# Select Limit order type
+- tapOn: "Limit"
 
-- inputText : ${STOCK_NAME}
+# Enter limit price (quantity is pre-filled)
+- tapOn: "Price"
+- eraseText: 10
+- inputText: ${BUY_PRICE}
 
-- scrollUntilVisible:
-    element:
-      text: |-
-        SBIN
-        ₹1066.70
-        State Bank Of India
-        NSE
-        25.75 (2.47%)
-
-- tapOn: |-
-    SBIN
-    ₹1066.70
-    State Bank Of India
-    NSE
-    25.75 (2.47%)
-
-- tapOn:
-    text: "Buy"
-
-- tapOn: Limit
-
-- tapOn: Buy
-
-
+# Place order
+- hideKeyboard
+- tapOn: "Buy"

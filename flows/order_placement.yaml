@@ -1,0 +1,32 @@
+appId: com.univest.capp.uat
+tags:
+  - android
+  - order
+env:
+  PHONE_NUMBER: "8950326438"
+  OTP: "0000"
+  MPIN: "0000"
+  BUY_STOCK_SYMBOL: "SBIN"
+  BUY_QUANTITY: "1"
+  BUY_PRICE: "800"
+  SELL_STOCK_SYMBOL: "HDFCBANK"
+  SELL_QUANTITY: "1"
+  SELL_PRICE: "1800"
+---
+# Step 1 — Launch & Login
+- runFlow: ../Utils/launch_app.yaml
+- runFlow: ../pages/login.yaml
+
+# Step 2 — Buy Order (SBIN)
+- runFlow:
+    file: ../pages/stockBuyTest.yaml
+    env:
+      STOCK_SYMBOL: ${BUY_STOCK_SYMBOL}
+
+# Step 3 — Sell Order (HDFCBANK)
+- runFlow:
+    file: ../pages/stockSellTest.yaml
+    env:
+      STOCK_SYMBOL: ${SELL_STOCK_SYMBOL}
+
+- takeScreenshot: output/screenshots/order_placement_success

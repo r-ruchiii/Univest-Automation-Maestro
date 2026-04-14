@@ -1,0 +1,21 @@
+appId: com.univest.capp.uat
+tags:
+  - android
+  - stock
+  - sell
+env:
+  PHONE_NUMBER: "8699111825"
+  OTP: "0000"
+  MPIN: "0000"
+  STOCK_SYMBOL: "HDFCBANK"
+  SELL_QUANTITY: "1"
+  SELL_PRICE: "1800"
+---
+# Step 1 — Launch & Login
+- runFlow: ../Utils/launch_app.yaml
+- runFlow: ../pages/login.yaml
+
+# Step 2 — Stock Sell
+- runFlow: ../pages/stockSellTest.yaml
+
+- takeScreenshot: output/screenshots/stock_sell_success
